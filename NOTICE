@@ -1,0 +1,36 @@
+# NOTICE
+
+Trace
+Copyright (c) 2026 mbb180
+
+This product includes software developed by third parties. The main components are listed below. This list is a summary, not a complete dependency manifest; the authoritative dependency set is defined by `go.mod`, `go.sum`, `frontend/package.json`, and `frontend/package-lock.json`.
+
+## Major third-party components
+
+| Component | License |
+|---|---|
+| Wails v2 | MIT |
+| ONNX Runtime | MIT |
+| LanceDB / Lance | Apache-2.0 |
+| Qdrant Go client | Apache-2.0 |
+| CockroachDB Pebble | BSD-3-Clause |
+| modernc.org/sqlite | BSD-3-Clause |
+| Vue 3 | MIT |
+| Vite | MIT |
+| Vditor | MIT |
+| marked | MIT |
+| DOMPurify | MPL-2.0 OR Apache-2.0 |
+
+Each component remains the property of its respective copyright holder. Refer to the corresponding project for the full license text.
+
+## Official plugins
+
+The official advanced plugins — **Smart Workshop**, **Notes**, and **HoloMedia** — are distributed separately through the official plugin marketplace. They are not part of this repository and are not licensed under the MIT License unless explicitly stated.
+
+## Trademarks
+
+**Trace** and **合橱瑰・寻迹**, including their names and logos, are trademarks of the project owner. The MIT License applies to the source code only. It does not grant permission to use the project names or logos in a way that suggests endorsement or official status.
+
+## Before binary distribution
+
+Before publishing binaries, generate a complete third-party license report from the locked dependency files and include the required license texts with the distribution.

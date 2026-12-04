@@ -1,0 +1,20 @@
+{
+  "title": "Pickup Tools",
+  "defaultGroup": "Pickup",
+  "collapse": "Collapse",
+  "tip": "Click a plugin to open it in a separate window while the main app keeps running. Enable resident mode to keep it in the tray after the window is closed.",
+  "emptyPlugins": "No pickup plugins",
+  "running": "Running",
+  "bringToFront": "Bring to Front",
+  "launch": "Launch",
+  "resident": "Resident",
+  "residentOnTooltip": "Resident mode is on (stays in the tray after the window is closed)",
+  "residentOffTooltip": "Resident mode: stays in the tray after the window is closed",
+  "loadListFailed": "Failed to load plugin list",
+  "promptedWindow": "Brought up the \"{name}\" window",
+  "started": "Started \"{name}\"",
+  "actionFailed": "Action failed: {error}",
+  "residentEnabled": "\"{name}\" is now resident in the background",
+  "residentDisabled": "\"{name}\" is no longer resident in the background",
+  "settingsFailed": "Failed to save settings: {error}"
+}

@@ -1,0 +1,10 @@
+{
+  "searchImageByTextFailed": "以文搜图失败",
+  "searchImageByImageFailed": "以图搜图失败",
+  "getEngineStatusFailed": "获取引擎状态失败",
+  "saveEngineSettingsFailed": "保存引擎设置失败",
+  "getBackupListFailed": "获取备份列表失败",
+  "createBackupFailed": "创建备份失败",
+  "restoreBackupFailed": "恢复备份失败",
+  "deleteBackupFailed": "删除备份失败"
+}

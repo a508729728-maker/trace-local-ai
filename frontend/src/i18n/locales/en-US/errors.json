@@ -1,0 +1,310 @@
+{
+  "operationFailed": "Operation failed",
+  "code": {
+    "0": {
+      "title": "Operation succeeded",
+      "message": "The operation completed successfully",
+      "solutions": {}
+    },
+    "1": {
+      "title": "Index is being built",
+      "message": "The index is being built in the background. Please try again later.",
+      "solutions": {
+        "0": "Wait for the index build to finish",
+        "1": "You can check the indexing progress in the bottom status bar",
+        "2": "If it stays unresponsive for a long time, try restarting the app"
+      }
+    },
+    "2": {
+      "title": "Invalid parameters",
+      "message": "The submitted parameters are invalid. Please check your input.",
+      "solutions": {
+        "0": "Check whether the input is empty or incorrectly formatted",
+        "1": "Make sure the parameters are within the required range"
+      }
+    },
+    "3": {
+      "title": "Index not ready",
+      "message": "The index has not been built yet. Please run indexing first.",
+      "solutions": {
+        "0": "Go to \"Settings\" → \"Index settings\" to configure the index path",
+        "1": "Click \"Rebuild index\" to start building the index",
+        "2": "Wait for indexing to finish, then you can search"
+      }
+    },
+    "4": {
+      "title": "Database error",
+      "message": "A data storage error occurred, which may cause data loss or prevent saving",
+      "solutions": {
+        "0": "Try restarting the app",
+        "1": "Check whether there is enough disk space",
+        "2": "If the problem persists, you may need to reinitialize the database"
+      }
+    },
+    "5": {
+      "title": "File not found",
+      "message": "The specified file or folder does not exist",
+      "solutions": {
+        "0": "Check whether the file path is correct",
+        "1": "Confirm the file has not been moved or deleted",
+        "2": "You may need to rebuild the index"
+      }
+    },
+    "6": {
+      "title": "Insufficient permissions",
+      "message": "You do not have sufficient permissions to perform this operation",
+      "solutions": {
+        "0": "Run the app as administrator",
+        "1": "Check the access permissions of the file or folder",
+        "2": "Make sure your antivirus software is not blocking the operation"
+      }
+    },
+    "99": {
+      "title": "Operation failed",
+      "message": "An unknown error occurred",
+      "solutions": {
+        "0": "Try restarting the app",
+        "1": "Check whether you are on the latest version",
+        "2": "Check the logs for more details"
+      }
+    },
+    "30109": {
+      "title": "Vector store service unavailable",
+      "message": "The Qdrant service has stopped or cannot be reached, so vectorization is paused (no data loss and no automatic storage switch)",
+      "solutions": {
+        "0": "Start the Qdrant service, then click \"Retry Qdrant\"; the index will be rebuilt automatically once it recovers",
+        "1": "Make sure the Qdrant service port matches the configuration (default 6333)",
+        "2": "If you no longer use Qdrant, you can switch to local LanceDB storage — this runs only after your confirmation"
+      }
+    },
+    "20707": {
+      "title": "Model service not activated",
+      "message": "The current model has not been activated for your provider account. Most providers require per-model activation before it can be called (a valid API key does not mean the model is activated)",
+      "solutions": {
+        "0": "Sign in to the provider console (e.g. Volcengine Ark → Online Inference → Activation), find the current model and activate its service",
+        "1": "Or switch to another model already activated under your account: fill in the model ID manually, or create an inference endpoint and use its ep- prefixed ID",
+        "2": "After activation, come back and click \"Test Connection\" again"
+      }
+    },
+    "20708": {
+      "title": "Invalid model ID or no access permission",
+      "message": "The model ID you entered does not exist, or your account/endpoint has no access to it. The model name must exactly match the one shown in the provider console (watch case and version suffixes)",
+      "solutions": {
+        "0": "Sign in to the provider console and check that the \"Model ID\" spelling matches exactly (mind version suffixes: doubao-seed-1-6 and doubao-seed-1-6-250615 are two different IDs)",
+        "1": "Make sure the model is activated in the console and the API key you entered belongs to the same account/project",
+        "2": "If you use an inference endpoint (ep- prefixed), confirm it is bound to this model and published"
+      }
+    }
+  },
+  "codes": {
+    "1": "Indexing in progress. Please wait",
+    "2": "Invalid request parameters",
+    "3": "The index is not ready yet",
+    "4": "Data read/write problem",
+    "5": "File not found",
+    "6": "Insufficient file access permission",
+    "99": "Unknown error",
+    "10001": "Invalid request parameter format",
+    "10002": "Management operation timed out. Please try again later.",
+    "10101": "Smart Workshop is not running. Click \"Start Plugin\" to use it",
+    "10102": "Failed to read the configuration file. Please check file permissions.",
+    "10103": "Failed to write the configuration file. Please check disk space or permissions.",
+    "10104": "Smart Workshop needs to restart",
+    "10105": "Smart Workshop is not installed yet. Please install it first.",
+    "10106": "Mode switch did not succeed. Previous settings restored.",
+    "10107": "Plugin installation failed. Please try again later; if it keeps failing, check the plugin management page for details or contact the plugin provider.",
+    "10108": "Plugin upgrade failed. Please try again later; if it keeps failing, reinstall the plugin.",
+    "10109": "Plugin uninstallation failed. Please stop the plugin before trying again.",
+    "10110": "Smart Workshop did not start. Update to the latest version and try again.",
+    "10111": "Smart Workshop did not load. Disable it and enable it again.",
+    "10112": "Start did not succeed. Please try again later.",
+    "10113": "Stop did not succeed. Please try again later.",
+    "10114": "Indexing in progress. You can switch models when it finishes.",
+    "10115": "Smart Workshop is running, so settings are locked. Stop it to make changes; they apply on the next start.",
+    "10201": "The knowledge base does not exist. Please refresh the list.",
+    "10202": "A knowledge base with this name already exists. Please use a different name.",
+    "10301": "The album is not ready yet. Please try again later.",
+    "10401": "Preview is not ready yet. Please try again later.",
+    "10501": "The skill list is not available right now. Please try again later.",
+    "20001": "Invalid request parameters. Please check your input.",
+    "20002": "The operation timed out. Please try again later.",
+    "20101": "The search service had a problem; switched to local search automatically.",
+    "20102": "No matching results found. Try different keywords.",
+    "20103": "Too many requests. Please try again later.",
+    "20104": "Smart Workshop is temporarily unavailable; switched to local search.",
+    "20105": "AI chat is temporarily unavailable. Please try again later.",
+    "20106": "The AI service is temporarily unavailable. Please try again later.",
+    "20107": "The AI response timed out. Please retry or switch models.",
+    "20110": "Text embedding failed. Please check the model files.",
+    "20111": "The text exceeds the model's maximum input length and has been truncated automatically.",
+    "20201": "Knowledge base chat is temporarily unavailable; using normal chat instead.",
+    "20202": "Document import failed. Please check the file format.",
+    "20501": "The skill does not exist. Please refresh the list.",
+    "20502": "Skill import failed. Please check the file format.",
+    "20503": "Skill execution timed out and has been terminated automatically.",
+    "20601": "Reranking failed; reranking has been skipped.",
+    "20701": "The API key is not configured or has expired. Please configure it in the plugin settings.",
+    "20702": "Insufficient API balance. Please top up and try again.",
+    "20703": "API request rate limit exceeded. Please try again later.",
+    "20704": "API authentication failed. Please check whether the API key is correct.",
+    "20705": "The AI service is temporarily unavailable. Please try again later.",
+    "20706": "Model inference took too long and has been retried automatically.",
+    "20707": "This model has not been activated for your provider account. Please activate the model service in the provider console and try again.",
+    "20708": "Model ID does not exist or you do not have access. Please check the model name and make sure it is activated in the console.",
+    "30101": "Failed to rebuild the index. Please check disk space and try again.",
+    "30102": "Index rebuild is already in progress. Please wait for it to finish.",
+    "30103": "The index files are corrupted. Clearing and rebuilding is recommended.",
+    "30104": "Model download failed. Try switching to a mirror source.",
+    "30105": "Model file verification failed. Please download it again.",
+    "30106": "Model import failed. Please check that the file is complete.",
+    "30107": "A runtime component is missing. Please update or reinstall and try again.",
+    "30108": "Backup or restore did not succeed. Please check disk space and try again.",
+    "30109": "The vector store is temporarily unavailable and vectorization is paused. Please retry or choose another storage option in Smart Workshop.",
+    "30001": "App update download failed. Check your network and try again.",
+    "30002": "Update package verification failed. Please download the update again.",
+    "30003": "Failed to apply the update. Please download the update again and retry.",
+    "30004": "Failed to fetch the theme or resource. Check your network and try again.",
+    "30005": "Log packaging failed. Please try again later.",
+    "30301": "Album scan failed. Please check directory permissions.",
+    "30401": "Failed to load the preview component. Please try again later.",
+    "40001": "Smart Workshop timed out. Please try again later.",
+    "40002": "The connection to Smart Workshop was interrupted. Recovering.",
+    "40003": "Smart Workshop is not enabled. Please enable it first.",
+    "40004": "The operation did not complete. Please try again later.",
+    "40005": "Data sync did not complete. Retrying.",
+    "40006": "Smart Workshop was interrupted. Please restart it and try again.",
+    "42901": "The data limit has been reached. Clean up historical data and try again.",
+    "42902": "The batch is too large. Please process the data in smaller batches.",
+    "42903": "Data version conflict. The existing data was kept and the conflict recorded.",
+    "42904": "Data source verification failed. This access was blocked.",
+    "42905": "Data format validation failed. Please check the content.",
+    "42906": "Data is being organized. Please try again later."
+  },
+  "short": {
+    "noError": "{operation} did not complete. Please try again later. If the problem persists, use the \"Feedback\" link on the About page.",
+    "pluginNotLoaded": "{operation} did not complete: Smart Workshop is not ready yet. Please try again later.",
+    "timeout": "{operation} did not complete: the request timed out. Check your network and try again.",
+    "permission": "{operation} did not complete: insufficient permissions. Run the app as administrator.",
+    "notFound": "{operation} did not complete: the target does not exist or has been removed.",
+    "alreadyInState": "{operation} had no effect: it is already in the target state.",
+    "configIncomplete": "{operation} did not complete: please finish the required configuration first.",
+    "circuit": "{operation} cannot be completed right now. Please try again later.",
+    "processError": "{operation} did not complete: Smart Workshop is temporarily unavailable. Please try again later.",
+    "hookError": "{operation} did not complete: Smart Workshop is not ready yet. Click \"Start Plugin\" to use it.",
+    "maxRounds": "AI processing exceeded the round limit. Please retry or simplify your question.",
+    "aiUnavailable": "The AI assistant is temporarily unavailable. Please check the LLM configuration in Smart Workshop.",
+    "aiContextTimeout": "The AI assistant timed out. It may be handling another task. Please try again later.",
+    "technical": "{operation} did not complete. Details have been written to the log. If the problem persists, use the \"Feedback\" link on the About page.",
+    "withMessage": "{operation} did not complete: {message}",
+    "fallback": "{operation} did not complete. Please try again later. If the problem persists, use the \"Feedback\" link on the About page to report it."
+  },
+  "parse": {
+    "aiUnavailable": {
+      "title": "AI assistant temporarily unavailable",
+      "message": "Please check that the LLM configuration in Smart Workshop is correct, and confirm the API key has been saved",
+      "solutions": {
+        "0": "Confirm that the LLM API key is configured in \"AI Workshop → System settings\"",
+        "1": "Wait for vector indexing to complete, then retry",
+        "2": "Check whether your SiliconFlow account balance is sufficient"
+      }
+    }
+  },
+  "handle": {
+    "circuit": {
+      "title": "Service temporarily unavailable",
+      "message": "The AI service is busy right now. Please try again later.",
+      "solutions": {
+        "0": "Wait about 30 seconds for automatic recovery",
+        "1": "Check whether your network connection is stable",
+        "2": "If the problem persists, it may originate from the API provider"
+      }
+    },
+    "timeout": {
+      "title": "Request timed out",
+      "message": "The operation took too long to respond. Check your network and try again.",
+      "solutions": {
+        "0": "Check whether your network connection is working",
+        "1": "Retry the operation later",
+        "2": "If this is an AI service, the server may be busy"
+      }
+    },
+    "fallback": {
+      "solutions": {
+        "0": "Try restarting the app",
+        "1": "Check the logs for more information"
+      }
+    }
+  },
+  "ai": {
+    "rounds": {
+      "title": "AI round limit exceeded",
+      "message": "The AI could not complete its tool calls within the allowed number of rounds, usually because the question is complex or the tools responded slowly. Local search is still available (keywords + semantic).",
+      "solutions": {
+        "0": "Click Retry to send again; in most cases a retry succeeds",
+        "1": "Break complex questions into several simpler ones and ask them step by step",
+        "2": "If it keeps happening, use the \"Feedback\" link on the About page to report it"
+      }
+    },
+    "upstream": {
+      "title": "LLM service not ready",
+      "message": "The AI service cannot be reached right now, so AI chat is unavailable. Local search is still available (keywords + semantic).",
+      "solutions": {
+        "0": "Check that the LLM API endpoint and key are correct in \"AI Workshop → Settings\"",
+        "1": "Check your network connection and try again"
+      }
+    },
+    "timeout": {
+      "title": "AI response timed out",
+      "message": "The AI is responding slowly. Please try again later or check your network connection. Local search is still available (keywords + semantic).",
+      "solutions": {
+        "0": "Check whether your network connection is working",
+        "1": "Try again later"
+      }
+    },
+    "apiKey": {
+      "title": "LLM not configured",
+      "message": "The LLM API key is not configured or has expired, so AI chat is unavailable. Local search is still available (keywords + semantic).",
+      "solutions": {
+        "0": "Configure the LLM API key in \"AI Workshop → System settings\"",
+        "1": "Confirm the balance of the selected provider (e.g. DeepSeek/SiliconFlow) is sufficient"
+      }
+    },
+    "balance": {
+      "title": "Insufficient API balance",
+      "message": "Your LLM API account balance is insufficient. Please top up and try again. Local search is still available (keywords + semantic).",
+      "solutions": {
+        "0": "Top up at the selected provider's platform",
+        "1": "Or switch to another provider in \"AI Workshop → System settings\""
+      }
+    },
+    "stream": {
+      "title": "AI conversation interrupted",
+      "message": "Communication with the AI assistant was interrupted. Local search is still available (keywords + semantic).",
+      "solutions": {
+        "0": "Confirm that Smart Workshop is running",
+        "1": "Try sending your question again"
+      }
+    },
+    "modelLoading": {
+      "title": "AI model loading",
+      "message": "The AI model is still loading. Please try again later. Local search is still available (keywords + semantic).",
+      "solutions": {
+        "0": "Wait for the model to finish loading, then retry"
+      }
+    },
+    "fallback": {
+      "title": "AI assistant temporarily unavailable",
+      "message": "The AI assistant is temporarily unavailable, but search still works normally",
+      "solutions": {
+        "0": "Confirm that the \"AI Workshop\" plugin is running",
+        "1": "Check whether the LLM API key is configured",
+        "2": "Local search is still available"
+      }
+    }
+  },
+  "feedback": {
+    "solutionsTitle": "Possible solutions:",
+    "cta": "If none of the above solves the problem, click {link} and we will look into it as soon as possible.",
+    "linkText": "Report the issue"
+  }
+}

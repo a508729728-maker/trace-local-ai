@@ -1,0 +1,10 @@
+{
+  "searchImageByTextFailed": "Failed to search images by text",
+  "searchImageByImageFailed": "Failed to search images by image",
+  "getEngineStatusFailed": "Failed to get engine status",
+  "saveEngineSettingsFailed": "Failed to save engine settings",
+  "getBackupListFailed": "Failed to load backup list",
+  "createBackupFailed": "Failed to create backup",
+  "restoreBackupFailed": "Failed to restore backup",
+  "deleteBackupFailed": "Failed to delete backup"
+}

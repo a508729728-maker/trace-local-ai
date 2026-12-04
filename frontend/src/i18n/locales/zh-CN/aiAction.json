@@ -1,0 +1,15 @@
+{
+  "title": "需要您确认的操作",
+  "subtitle": "AI 助手准备执行以下操作，需您确认后才会真正执行：",
+  "queryLabel": "您的请求",
+  "riskHigh": "高危",
+  "riskMedium": "写操作",
+  "showArgs": "查看参数",
+  "hideArgs": "收起参数",
+  "reject": "拒绝",
+  "approve": "确认执行",
+  "rejectAllHint": "拒绝后本批操作全部不会执行",
+  "timeoutHint": "超时将自动拒绝",
+  "respondFailed": "确认提交失败，请重试",
+  "cancel": "取消"
+}

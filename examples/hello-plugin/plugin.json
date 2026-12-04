@@ -1,0 +1,9 @@
+{
+  "id": "hello",
+  "name": "Hello 示例",
+  "version": "0.1.0",
+  "description": "最小可运行的服务型插件示例",
+  "author": "Trace",
+  "category": "示例",
+  "binary": "hello-plugin.exe"
+}

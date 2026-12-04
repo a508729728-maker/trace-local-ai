@@ -1,0 +1,12 @@
+{
+  "loadingConfig": "Loading configuration...",
+  "noConfigurable": "This plugin has no configurable options",
+  "hide": "Hide",
+  "show": "Show",
+  "oneItemPerLine": "One item per line",
+  "saving": "Saving...",
+  "saveConfig": "Save Configuration",
+  "reload": "Reload",
+  "loadConfig": "Load configuration",
+  "configSaved": "Configuration saved successfully"
+}

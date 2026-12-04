@@ -1,0 +1,23 @@
+{
+  "start": "启动",
+  "stop": "停止",
+  "reload": "重新加载",
+  "reloadPlugin": "重新加载插件",
+  "reloadPluginTooltip": "重启插件以恢复连接；重启后需选择模型并再次启动",
+  "uninstall": "卸载",
+  "uninstalling": "卸载中...",
+  "query": "查询",
+  "noConfigItems": "此插件没有可配置项",
+  "pluginInfoNotFound": "未找到插件信息",
+  "stateUnloaded": "未加载",
+  "stateLoaded": "已加载",
+  "stateRunning": "运行中",
+  "stateError": "错误",
+  "stateStopped": "已停止",
+  "stateBlocked": "待配置",
+  "blockedHint": "待配置：{reason}。补齐配置后请点「启动」。",
+  "toastStarted": "已启动",
+  "toastStopped": "已停止",
+  "toastUninstalled": "已卸载",
+  "toastUninstalledKeepData": "已卸载，向量数据已留存，重装后可恢复"
+}

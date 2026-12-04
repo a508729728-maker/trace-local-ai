@@ -1,0 +1,35 @@
+build/bin
+node_modules
+frontend/dist
+logs
+data/pebble.db/
+release/
+*.exe
+*.exe~
+docs/
+build/windows/installer/tmp
+build/plugins/
+msix/*.msix
+msix/*.pfx
+msix/package/*.dll
+
+# 测试版产物与插件打包中间产物
+release-test/
+staging/
+chajian/
+
+# 向量插件运行时数据与模型（模型由运行时/测试按需下载）
+plugins/
+onnxruntime.dll
+
+# 构建备份与临时目录
+_build_backup/
+frontend/wailsjs/go/_main_backup/
+.../
+
+# 打包时暂存的开发态运行数据（clean.ps1 写入，构建后由打包脚本还原）
+.dev-runtime-backup/
+
+# 运行时状态与测试临时产物（不入库）
+.qdrant-initialized
+internal/service/tmp-test-logs/

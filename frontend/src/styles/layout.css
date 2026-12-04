@@ -1,0 +1,317 @@
+/* 设计令牌必须先于所有规则加载（@import 必须位于文件首部） */
+@import './variables.css';
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary-color: #1677ff;
+  --primary-hover: #1668ce;
+  --primary-light: #e8f3ff;
+  --bg-primary: #ffffff;
+  --bg-secondary: #f7f8fa;
+  --bg-card: #ffffff;
+  --bg-input: #ffffff;
+  --text-primary: #1d2129;
+  --text-secondary: #4e5969;
+  --text-muted: #86909c;
+  --text-accent: #1677ff;
+  --border-primary: #e5e6eb;
+  --border-accent: rgba(22, 119, 255, 0.1);
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.1);
+  --shadow-button: 0 4px 15px rgba(22, 119, 255, 0.3);
+  --gradient-bg: linear-gradient(135deg, #ffffff 0%, #f7f8fa 100%);
+  --gradient-header: linear-gradient(180deg, #ffffff 0%, #f7f8fa 100%);
+  --gradient-card: linear-gradient(145deg, #ffffff 0%, #fafafa 100%);
+  --gradient-btn-primary: linear-gradient(135deg, #1677ff 0%, #1668ce 100%);
+  --gradient-btn-secondary: linear-gradient(135deg, #f7f8fa 0%, #e8e9eb 100%);
+  --gradient-btn-danger: linear-gradient(135deg, #ff4d4f 0%, #cf1322 100%);
+  --font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --border-radius: 6px;
+  --border-radius-lg: 24px;
+  --transition-speed: 0.3s;
+  /* 语义色 token（危险/警告/成功/AI 强调）：视图层统一消费，主题可整体换肤 */
+  --color-danger: #e53e3e;
+  --color-warning: #f0ad4e;
+  --color-success: #10a37f;
+  --ai-accent-color: #10a37f;
+
+  /* ===== 页面布局框架：全应用唯一内容宽度（禁止页面私写 max-width） =====
+     所有页面（单栏/双栏/首页/商城/知识库）的内容区宽度一律等于 --page-width，
+     视觉上精确等宽；调整全局宽度只需改这一个变量。 */
+  --page-width: 960px;
+}
+
+body {
+  font-family: var(--font-family);
+  background: var(--gradient-bg);
+  color: var(--text-primary);
+  min-height: 100vh;
+}
+
+.app-container {
+  /* 底部状态栏固定高度：nova 变体与 Nova 底部对话栏的避让距离共用同一来源，避免两处硬编码漂移 */
+  --app-footer-h: 34px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-primary);
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-primary);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* ===== 页面布局框架：内容列（通用骨架，页面只挂类、不写尺寸） =====
+   页面主内容容器挂 .content-width 即获得全应用唯一宽度与居中。
+   双栏页面（.two-column-page）的骨架宽度 = --page-width + 侧栏 + 间距，
+   使右侧内容卡片与单栏页面内容列精确等宽。
+   宽度一律来自 :root 的 --page-width，页面内禁止私写 max-width。 */
+.content-width {
+  width: 100%;
+  max-width: var(--page-width);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: opacity var(--transition-speed);
+}
+
+.logo:hover {
+  opacity: 0.8;
+}
+
+.logo-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--primary-color, #4a90d9), var(--accent-color, #6c5ce7));
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.logo-text {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-accent);
+}
+
+.header-nav {
+  display: flex;
+  gap: 8px;
+}
+
+.nav-btn {
+  padding: 8px 16px;
+  background: transparent;
+  border: none;
+  border-radius: var(--border-radius);
+  color: var(--text-secondary);
+  font-size: 14px;
+  cursor: pointer;
+  transition: all var(--transition-speed);
+}
+
+.nav-btn:hover {
+  background: var(--primary-light);
+  color: var(--primary-color);
+}
+
+.nav-btn.active {
+  background: var(--primary-light);
+  color: var(--primary-color);
+}
+
+/* ===== 受限模式横幅（未同意隐私政策 / 拒绝后常驻） ===== */
+.restricted-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 20px;
+  background: var(--primary-light);
+  border-bottom: 1px solid var(--border-accent);
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.restricted-banner-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.restricted-banner-btn {
+  padding: 4px 12px;
+  border: 1px solid var(--primary-color);
+  border-radius: var(--border-radius);
+  background: var(--primary-color);
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+  transition: opacity var(--transition-speed);
+}
+
+.restricted-banner-btn.ghost {
+  background: transparent;
+  color: var(--primary-color);
+}
+
+.restricted-banner-btn:hover {
+  opacity: 0.85;
+}
+
+
+.app-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 50px;
+}
+
+
+.content-page {
+  flex: 1;
+  padding: 24px;
+  /* 骨架宽 = 内容列 --page-width + 自身左右 padding(24×2)，内容区精确等宽 */
+  max-width: calc(var(--page-width) + 48px);
+  margin: 0 auto;
+  width: 100%;
+}
+
+.two-column-page {
+  flex: 1;
+  display: flex;
+  /* 骨架宽 = 内容列 --page-width + 自身 padding(24×2) + 侧栏(200) + gap(24)，
+     使右侧 .right-content 内容卡片与单栏页面内容列精确等宽 */
+  max-width: calc(var(--page-width) + 272px);
+  margin: 0 auto;
+  width: 100%;
+  padding: 24px;
+  gap: 24px;
+}
+
+.left-sidebar {
+  width: 200px;
+  flex-shrink: 0;
+  background: var(--bg-secondary);
+  border-radius: var(--border-radius);
+  padding: 12px;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sidebar-item {
+  padding: 12px 16px;
+  background: transparent;
+  border: none;
+  border-radius: var(--border-radius);
+  text-align: left;
+  font-size: 14px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-speed);
+  position: relative;
+}
+
+.sidebar-item:hover {
+  background: var(--primary-light);
+  color: var(--primary-color);
+}
+
+.sidebar-item.active {
+  background: var(--primary-light);
+  color: var(--primary-color);
+}
+
+.sidebar-item.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 20px;
+  background: var(--primary-color);
+  border-radius: 0 2px 2px 0;
+}
+
+.right-content {
+  flex: 1;
+  background: var(--bg-card);
+  border-radius: var(--border-radius);
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+}
+
+/* 商城模式：页面骨架（宽度/留白/双栏）与设置页等共用同一框架，不再全屏铺满；
+   仅保留内容卡片内部的滚动布局调整（工具条贴顶 + 列表区滚动） */
+.two-column-page.store-mode .right-content {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.two-column-page.store-mode .plugin-section {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.settings-section h2,
+.plugin-section h2,
+.help-section h2 {
+  font-size: 20px;
+  color: var(--text-accent);
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-accent);
+}
+
+/* 设置页内多张卡片纵向堆叠 */
+.settings-card-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+

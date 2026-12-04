@@ -1,0 +1,12 @@
+{
+  "loadingConfig": "加载配置中...",
+  "noConfigurable": "此插件没有可配置项",
+  "hide": "隐藏",
+  "show": "显示",
+  "oneItemPerLine": "每行一项",
+  "saving": "保存中...",
+  "saveConfig": "保存配置",
+  "reload": "重新加载",
+  "loadConfig": "加载配置",
+  "configSaved": "配置保存成功"
+}

@@ -1,0 +1,266 @@
+// Package codegen 从 internal/errors/codes.go 解析错误码契约，并渲染前端 TS 码表。
+//
+// 设计目的：错误码只允许在 codes.go 中定义一次（单一真源），前端及各端一律禁止手抄码值。
+// 本包被两处复用：
+//   - cmd/tools/errorsgen：生成 frontend/src/generated/errorCodes.ts
+//   - internal/errors/contract_test.go：契约校验 + 生成物漂移检测
+//
+// 采用 AST 解析而非反射：码常量名与其取值需要一并导出，反射拿不到常量名。
+package codegen
+
+import (
+	"fmt"
+	"go/ast"
+	"go/parser"
+	"go/token"
+	"os"
+	"path/filepath"
+	"sort"
+	"strconv"
+	"strings"
+)
+
+// 层级常量与模块偏移常量不是错误码，解析时按前缀排除
+const (
+	layerPrefix = "Layer"
+	modPrefix   = "Mod"
+	// VersionConstName 契约版本常量名（字符串常量，与产品版本解耦）
+	VersionConstName = "ErrCodeVersion"
+)
+
+// Code 单个错误码条目
+type Code struct {
+	Name         string // Go 常量名，如 ErrVectorStoreUnavailable
+	Value        int    // 码值，如 30109
+	Message      string // 用户可读中文消息（ErrorMessage 中的登记值）
+	Retryable    bool   // 是否在 IsRetryable 中
+	CircuitBreak bool   // 是否在 IsCircuitBreakError 中
+}
+
+// Spec 错误码契约全量描述
+type Spec struct {
+	Version string
+	Codes   []Code // 按码值升序
+}
+
+// Parse 解析错误码真源文件（路径相对当前工作目录，通常为 internal/errors/codes.go）
+func Parse(path string) (*Spec, error) {
+	fset := token.NewFileSet()
+	file, err := parser.ParseFile(fset, path, nil, 0)
+	if err != nil {
+		return nil, fmt.Errorf("解析真源文件 %s 失败: %w", path, err)
+	}
+
+	ints := map[string]int{}
+	version := ""
+	messages := map[string]string{}
+	retryable := map[string]bool{}
+	circuitBreak := map[string]bool{}
+
+	// 1) 先收集全部 int 常量（含层级/模块偏移，供表达式求值），并取出契约版本字符串常量
+	for _, decl := range file.Decls {
+		gd, ok := decl.(*ast.GenDecl)
+		if !ok || gd.Tok != token.CONST {
+			continue
+		}
+		for _, spec := range gd.Specs {
+			vs, ok := spec.(*ast.ValueSpec)
+			if !ok {
+				continue
+			}
+			for i, name := range vs.Names {
+				if i >= len(vs.Values) {
+					continue
+				}
+				if lit, ok := vs.Values[i].(*ast.BasicLit); ok && lit.Kind == token.STRING {
+					if name.Name == VersionConstName {
+						if s, err := strconv.Unquote(lit.Value); err == nil {
+							version = s
+						}
+					}
+					continue
+				}
+				if v, ok := evalInt(vs.Values[i], ints); ok {
+					ints[name.Name] = v
+				}
+			}
+		}
+	}
+
+	// 2) 从 ErrorMessage / IsRetryable / IsCircuitBreakError 中提取消息与判定归属
+	for _, decl := range file.Decls {
+		fn, ok := decl.(*ast.FuncDecl)
+		if !ok || fn.Body == nil {
+			continue
+		}
+		switch fn.Name.Name {
+		case "ErrorMessage":
+			ast.Inspect(fn.Body, func(n ast.Node) bool {
+				cl, ok := n.(*ast.CompositeLit)
+				if !ok {
+					return true
+				}
+				if _, isMap := cl.Type.(*ast.MapType); !isMap {
+					return true
+				}
+				for _, elt := range cl.Elts {
+					kv, ok := elt.(*ast.KeyValueExpr)
+					if !ok {
+						continue
+					}
+					key, ok := kv.Key.(*ast.Ident)
+					if !ok {
+						continue
+					}
+					val, ok := kv.Value.(*ast.BasicLit)
+					if !ok || val.Kind != token.STRING {
+						continue
+					}
+					if s, err := strconv.Unquote(val.Value); err == nil {
+						messages[key.Name] = s
+					}
+				}
+				return true
+			})
+		case "IsRetryable":
+			collectCaseIdents(fn.Body, retryable)
+		case "IsCircuitBreakError":
+			collectCaseIdents(fn.Body, circuitBreak)
+		}
+	}
+
+	// 3) 组装码清单（排除层级/模块常量）
+	spec := &Spec{Version: version}
+	for name, value := range ints {
+		if strings.HasPrefix(name, layerPrefix) || strings.HasPrefix(name, modPrefix) {
+			continue
+		}
+		if !strings.HasPrefix(name, "Err") && !strings.HasPrefix(name, "Code") {
+			continue
+		}
+		spec.Codes = append(spec.Codes, Code{
+			Name:         name,
+			Value:        value,
+			Message:      messages[name],
+			Retryable:    retryable[name],
+			CircuitBreak: circuitBreak[name],
+		})
+	}
+	sort.Slice(spec.Codes, func(i, j int) bool {
+		if spec.Codes[i].Value != spec.Codes[j].Value {
+			return spec.Codes[i].Value < spec.Codes[j].Value
+		}
+		return spec.Codes[i].Name < spec.Codes[j].Name
+	})
+	return spec, nil
+}
+
+// evalInt 求值 int 常量表达式（支持字面量、已解析的标识符、加法组合，如 LayerSystem + ModVector + 9）
+func evalInt(expr ast.Expr, known map[string]int) (int, bool) {
+	switch e := expr.(type) {
+	case *ast.BasicLit:
+		if e.Kind != token.INT {
+			return 0, false
+		}
+		v, err := strconv.Atoi(e.Value)
+		return v, err == nil
+	case *ast.Ident:
+		v, ok := known[e.Name]
+		return v, ok
+	case *ast.BinaryExpr:
+		if e.Op != token.ADD {
+			return 0, false
+		}
+		left, ok1 := evalInt(e.X, known)
+		right, ok2 := evalInt(e.Y, known)
+		return left + right, ok1 && ok2
+	}
+	return 0, false
+}
+
+// collectCaseIdents 收集 switch 语句各 case 中的标识符（用于识别 IsRetryable / IsCircuitBreakError 的归属码）
+func collectCaseIdents(body *ast.BlockStmt, dst map[string]bool) {
+	ast.Inspect(body, func(n ast.Node) bool {
+		cc, ok := n.(*ast.CaseClause)
+		if !ok {
+			return true
+		}
+		for _, expr := range cc.List {
+			if id, ok := expr.(*ast.Ident); ok {
+				dst[id.Name] = true
+			}
+		}
+		return true
+	})
+}
+
+// RenderTS 将契约渲染为前端 TS 文件内容（确定性输出：同输入必然同输出）
+func RenderTS(spec *Spec) string {
+	var b strings.Builder
+	b.WriteString("// Code generated by errorsgen from internal/errors/codes.go; DO NOT EDIT.\n")
+	b.WriteString("// 单一真源：github.com/a508729728-maker/trace-local-ai/internal/errors/codes.go —— 错误码只允许在该文件定义，各端禁止手抄码值\n")
+	fmt.Fprintf(&b, "// 错误码契约版本：%s（变更须同步 docs/04-技术规范/错误码规范_v1.x.md 的变更记录）\n", spec.Version)
+	b.WriteString("// 重新生成：go generate ./internal/errors/...\n\n")
+
+	fmt.Fprintf(&b, "/** 错误码契约版本（与 codes.go 的 %s 一致） */\nexport const ERR_CODE_VERSION = '%s'\n\n",
+		VersionConstName, spec.Version)
+
+	b.WriteString("/** 码值常量：键名与 codes.go 常量名一致 */\nexport const ErrorCodeValues = {\n")
+	for _, c := range spec.Codes {
+		fmt.Fprintf(&b, "  %s: %d,\n", c.Name, c.Value)
+	}
+	b.WriteString("} as const\n\n")
+
+	b.WriteString("/** 码值 → 常量名（用于「错误码 30109（ErrVectorStoreUnavailable）」式展示） */\n")
+	b.WriteString("export const ErrorCodeNames: Record<number, string> = {\n")
+	for _, c := range spec.Codes {
+		fmt.Fprintf(&b, "  %d: '%s',\n", c.Value, c.Name)
+	}
+	b.WriteString("}\n\n")
+
+	b.WriteString("/** 码值 → 用户可读中文消息（直接复用后端 ErrorMessage，前端不再维护文案） */\n")
+	b.WriteString("export const ErrorCodeMessages: Record<number, string> = {\n")
+	for _, c := range spec.Codes {
+		if c.Message == "" {
+			continue
+		}
+		fmt.Fprintf(&b, "  %d: '%s',\n", c.Value, escapeTS(c.Message))
+	}
+	b.WriteString("}\n\n")
+
+	b.WriteString("/** 可自动重试的码（与后端 IsRetryable 一致） */\nexport const RetryableCodes: readonly number[] = [\n")
+	for _, c := range spec.Codes {
+		if !c.Retryable {
+			continue
+		}
+		fmt.Fprintf(&b, "  %d, // %s\n", c.Value, c.Name)
+	}
+	b.WriteString("]\n")
+
+	return b.String()
+}
+
+// Write 渲染并写入目标文件；内容与磁盘一致时跳过写入（避免无意义 diff）。
+// 返回是否发生了写入。
+func Write(spec *Spec, outPath string) (bool, error) {
+	content := RenderTS(spec)
+	if old, err := os.ReadFile(outPath); err == nil && string(old) == content {
+		return false, nil
+	}
+	if err := os.MkdirAll(filepath.Dir(outPath), 0o755); err != nil {
+		return false, fmt.Errorf("创建输出目录失败: %w", err)
+	}
+	if err := os.WriteFile(outPath, []byte(content), 0o644); err != nil {
+		return false, fmt.Errorf("写入 %s 失败: %w", outPath, err)
+	}
+	return true, nil
+}
+
+// escapeTS 转义 TS 单引号字符串中的特殊字符
+func escapeTS(s string) string {
+	s = strings.ReplaceAll(s, `\`, `\\`)
+	s = strings.ReplaceAll(s, "'", `\'`)
+	s = strings.ReplaceAll(s, "\n", `\n`)
+	s = strings.ReplaceAll(s, "\r", `\r`)
+	return s
+}

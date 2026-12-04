@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>截图</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="page-head">
+      <h1>📸 截图</h1>
+      <p class="subtitle">微信式全屏框选截图 · 一键提取文字</p>
+    </header>
+
+    <main class="host-main">
+      <!-- 主入口 -->
+      <section class="card">
+        <button class="btn btn-primary btn-lg" id="shotTake">📸 屏幕截图</button>
+        <span class="toolbar-hint">点击后进入全屏遮罩，拖拽框选区域，松开后选择「保存」或「提取文字」；右键 / ESC 取消</span>
+      </section>
+
+      <!-- OCR 模型状态 -->
+      <section class="card">
+        <div class="ocr-model-bar">
+          <span id="ocrModelStatus" class="model-state">检查模型状态…</span>
+          <select id="ocrEngine" class="ocr-engine-select" title="选择文字识别引擎">
+            <option value="mobile">本地 · 轻量（默认）</option>
+            <option value="server">本地 · 高精度</option>
+            <option value="cloud">云端模型</option>
+          </select>
+          <button class="btn btn-sm" id="ocrDownload">下载模型</button>
+          <button class="btn btn-sm" id="ocrImport">导入模型</button>
+        </div>
+        <div class="toolbar-hint" id="ocrEngineHint">提取文字使用本地轻量 OCR 引擎（PP-OCRv4），首次使用需下载模型</div>
+      </section>
+
+      <!-- 全局快捷键 -->
+      <section class="card">
+        <div class="hotkey-bar">
+          <label class="hotkey-toggle" title="启用后任意界面按下快捷键即可截图">
+            <input type="checkbox" id="hotkeyEnabled" />
+            <span>全局快捷键</span>
+          </label>
+          <input id="hotkeyInput" class="hotkey-input" placeholder="点击录制（建议 Ctrl+Shift+A）" readonly title="点击后按下组合键，ESC 取消录制" />
+          <button class="btn btn-sm" id="hotkeyClear" title="清除快捷键并关闭">清除</button>
+        </div>
+        <div class="toolbar-hint" id="hotkeyHint">未启用。启用后插件常驻后台：点 ✕ 仅隐藏窗口，页脚「退出」彻底关闭</div>
+      </section>
+
+      <!-- 截图历史 -->
+      <h3 class="section-title">截图历史</h3>
+      <div class="thumb-grid" id="shotHistory"></div>
+      <div class="empty-tip hidden" id="shotEmpty">暂无截图历史，点上方「屏幕截图」开始</div>
+    </main>
+
+    <footer class="host-footer">
+      <span id="footerStatus"></span>
+      <button class="btn btn-sm footer-quit" id="appQuit" title="退出插件进程（全局快捷键将失效）">退出</button>
+    </footer>
+  </div>
+
+  <!-- 截图遮罩层（同页切换，全屏覆盖，不新开窗口） -->
+  <div id="shotLayer" class="hidden">
+    <img id="shotImg" alt="" />
+    <div id="shotMask"></div>
+    <div id="shotSel" class="hidden"><span id="shotSize"></span></div>
+    <div id="shotTools" class="hidden">
+      <button class="st-btn st-ok" id="shotSave">✓ 保存</button>
+      <button class="st-btn" id="shotOcr">🔤 提取文字</button>
+      <button class="st-btn st-cancel" id="shotCancel">✕ 取消</button>
+    </div>
+    <div id="shotHint" class="hidden">正在截取屏幕…</div>
+  </div>
+
+  <!-- OCR 结果面板（可复制的文本） -->
+  <div class="modal-overlay hidden" id="ocrPanel">
+    <div class="modal-card">
+      <h3 class="section-title">识别结果（已复制到剪贴板）</h3>
+      <textarea id="ocrText" class="textarea" readonly></textarea>
+      <div class="toolbar">
+        <button class="btn btn-primary" id="ocrCopy">复制</button>
+        <button class="btn" id="ocrClose">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 图片预览弹窗 -->
+  <div class="modal-overlay hidden" id="imageModal">
+    <div class="modal-card">
+      <img id="modalImage" alt="预览" />
+      <div class="toolbar">
+        <button class="btn" id="modalCopy">复制到剪贴板</button>
+        <button class="btn" id="modalClose">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 通用确认弹窗 -->
+  <div class="modal-overlay hidden" id="confirmModal">
+    <div class="modal-card">
+      <h3 class="section-title" id="confirmTitle">确认</h3>
+      <p class="confirm-msg" id="confirmMsg"></p>
+      <div class="toolbar">
+        <button class="btn btn-primary" id="confirmOk">确定</button>
+        <button class="btn" id="confirmCancel">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 轻量 toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

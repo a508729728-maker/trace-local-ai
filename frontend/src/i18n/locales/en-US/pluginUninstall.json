@@ -1,0 +1,9 @@
+{
+  "title": "Uninstall Plugin",
+  "confirmText": "Are you sure you want to uninstall \"{name}\"?",
+  "keepData": "Keep vector data, knowledge bases and models (restorable after reinstall, no need to re-download models or rebuild the index)",
+  "warnDelete": "⚠️ If left unchecked, all local plugin data (including vector indexes, knowledge-base documents and downloaded models) will be permanently deleted. This action cannot be undone.",
+  "warnDeleteGeneric": "⚠️ Uninstalling will permanently delete all local plugin data. This action cannot be undone.",
+  "keepDataHint": "Retained data is stored only on this device (not uploaded, no network access). After reinstalling the plugin, you can restore or clear it at any time.",
+  "uninstall": "Uninstall"
+}

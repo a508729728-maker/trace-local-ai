@@ -1,0 +1,15 @@
+{
+  "title": "Operations Requiring Confirmation",
+  "subtitle": "The AI assistant is about to perform the following operations. They run only after you confirm:",
+  "queryLabel": "Your request",
+  "riskHigh": "High risk",
+  "riskMedium": "Write",
+  "showArgs": "Show arguments",
+  "hideArgs": "Hide arguments",
+  "reject": "Reject",
+  "approve": "Confirm & Run",
+  "rejectAllHint": "Rejecting cancels the entire batch",
+  "timeoutHint": "Will be auto-rejected on timeout",
+  "respondFailed": "Failed to submit confirmation, please retry",
+  "cancel": "Cancel"
+}

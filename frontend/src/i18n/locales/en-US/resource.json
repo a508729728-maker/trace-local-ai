@@ -1,0 +1,15 @@
+{
+  "title": "Global resource scheduling",
+  "modeLabel": "Resource mode",
+  "eco": "Eco",
+  "ecoDesc": "Lowest usage, suited to indexing while you work.",
+  "balanced": "Balanced",
+  "balancedDesc": "Balances speed and footprint; recommended for everyday use.",
+  "performance": "Performance",
+  "performanceDesc": "Highest usage, suited to fast rebuilds while idle.",
+  "hint": "Slows down above 80% memory use, pauses below 1 GB free disk, and always keeps foreground work first.",
+  "saving": "Saving...",
+  "loading": "Reading scheduling status...",
+  "saveFailed": "Switch failed: {reason}",
+  "unknownReason": "unknown reason"
+}

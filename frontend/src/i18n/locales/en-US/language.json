@@ -1,0 +1,10 @@
+{
+  "title": "Language",
+  "label": "Display language",
+  "system": "Follow system",
+  "zhCN": "简体中文",
+  "enUS": "English",
+  "hint": "Follows the system language by default. Selecting a specific language saves it and keeps it after restart.",
+  "current": "Current language",
+  "systemDetected": "System language"
+}

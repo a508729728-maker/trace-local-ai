@@ -1,0 +1,17 @@
+{
+  "title": "Today",
+  "expand": "Expand today's briefing",
+  "collapse": "Collapse",
+  "created": "Created",
+  "modified": "Modified",
+  "deleted": "Deleted",
+  "yesterCompare": "Yesterday: {created} created · {modified} modified · {deleted} deleted",
+  "monitoringOff": "File monitoring is off; briefing data may be incomplete",
+  "empty": "No file activity recorded yet",
+  "topDirs": "Active folders",
+  "topExts": "File types",
+  "related": "Related files",
+  "reasonRecent7": "Within 7 days",
+  "reasonRecent30": "Within 30 days",
+  "reasonNormal": "Older"
+}

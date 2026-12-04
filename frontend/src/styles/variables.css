@@ -1,0 +1,69 @@
+/* ============================================================
+ * 设计令牌（Design Tokens）唯一来源
+ *
+ * 规则：
+ * 1) 全工程只允许本文件出现色值字面量；
+ * 2) 所有组件/页面只允许使用 var(--token)，禁止 #hex / rgb() / rgba()；
+ * 3) 新 token 一律以「别名」指向既有主题变量（--primary-color / --bg-card …）。
+ *    主题由 Go ThemeManager 在运行时把变量注入 documentElement，
+ *    别名会在计算值阶段跟随主题解析，因此简约2026 / Nova 深色主题无需额外适配。
+ * ============================================================ */
+
+:root {
+  /* ===== 品牌色 ===== */
+  --brand-primary: var(--primary-color, #1677ff);
+  --brand-hover: var(--primary-hover, #1668ce);
+  --brand-light: var(--primary-light, #e8f3ff);
+  --brand-on: #ffffff; /* 品牌色/危险色之上的文字 */
+
+  /* ===== 背景层级 ===== */
+  --bg-base: var(--bg-primary, #ffffff); /* 页面底层 */
+  --bg-surface: var(--bg-card, #ffffff); /* 卡片层，比底层高一级 */
+  --bg-muted: var(--bg-secondary, #f7f8fa); /* 辅助/不可用区域 */
+  /* --bg-input 沿用主题既有变量，此处不重复定义 */
+
+  /* ===== 文字层级（--text-primary / --text-secondary 沿用主题既有变量） ===== */
+  --text-disabled: var(--text-muted, #86909c);
+
+  /* ===== 边框 ===== */
+  --border-default: var(--border-primary, #e5e6eb);
+  --border-subtle: var(--border-accent, rgba(22, 119, 255, 0.1));
+
+  /* ===== 遮罩层 ===== */
+  --overlay-backdrop: rgba(0, 0, 0, 0.45);
+
+  /* ===== 语义状态色（危险/警告/成功） ===== */
+  --status-danger: var(--color-danger, #e53e3e);
+  --status-warning: var(--color-warning, #f0ad4e);
+  --status-success: var(--color-success, #10a37f);
+
+  /* ===== 间距系统（8px 网格） ===== */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+
+  /* ===== 圆角系统 ===== */
+  --radius-sm: 4px; /* 小控件、标签 */
+  --radius-md: 8px; /* 卡片、输入框、按钮 */
+  --radius-lg: 12px; /* 大模块、弹窗 */
+  --radius-pill: 999px;
+
+  /* ===== 组件度量 ===== */
+  --control-h: 36px;
+  --control-h-sm: 28px;
+  --font-size-xs: 12px;
+  --font-size-sm: 13px;
+  --font-size-md: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 18px;
+  --line-height-base: 1.5;
+  --focus-ring: 0 0 0 3px var(--brand-light);
+
+  /* ===== 动效 ===== */
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+}

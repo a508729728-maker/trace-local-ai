@@ -1,0 +1,23 @@
+{
+  "start": "Start",
+  "stop": "Stop",
+  "reload": "Reload",
+  "reloadPlugin": "Reload Plugin",
+  "reloadPluginTooltip": "Restart the plugin to restore the connection; after restarting, select a model and start it again",
+  "uninstall": "Uninstall",
+  "uninstalling": "Uninstalling...",
+  "query": "Query",
+  "noConfigItems": "This plugin has no configurable options",
+  "pluginInfoNotFound": "Plugin information not found",
+  "stateUnloaded": "Unloaded",
+  "stateLoaded": "Loaded",
+  "stateRunning": "Running",
+  "stateError": "Error",
+  "stateStopped": "Stopped",
+  "stateBlocked": "Needs config",
+  "blockedHint": "Needs config: {reason}. Complete the configuration, then click Start.",
+  "toastStarted": "Started",
+  "toastStopped": "Stopped",
+  "toastUninstalled": "Uninstalled",
+  "toastUninstalledKeepData": "Uninstalled. Vector data retained; it will be restored after reinstall"
+}

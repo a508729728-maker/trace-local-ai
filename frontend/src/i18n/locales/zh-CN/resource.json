@@ -1,0 +1,15 @@
+{
+  "title": "全局资源调度",
+  "modeLabel": "资源模式",
+  "eco": "节能",
+  "ecoDesc": "占用最低，适合边办公边建索引。",
+  "balanced": "均衡",
+  "balancedDesc": "速度和占用兼顾，日常推荐。",
+  "performance": "性能",
+  "performanceDesc": "占用最高，适合空闲时快速建库。",
+  "hint": "内存超过 80% 时自动降速，磁盘不足 1GB 时自动暂停，前台任务始终优先。",
+  "saving": "保存中...",
+  "loading": "正在读取调度状态...",
+  "saveFailed": "切换失败：{reason}",
+  "unknownReason": "未知原因"
+}

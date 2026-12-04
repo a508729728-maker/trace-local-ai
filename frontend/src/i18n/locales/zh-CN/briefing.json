@@ -1,0 +1,17 @@
+{
+  "title": "今日简报",
+  "expand": "展开今日简报",
+  "collapse": "收起",
+  "created": "新增",
+  "modified": "修改",
+  "deleted": "删除",
+  "yesterCompare": "昨天：新增 {created} · 修改 {modified} · 删除 {deleted}",
+  "monitoringOff": "文件监控未开启，简报数据可能不完整",
+  "empty": "暂无文件活动记录",
+  "topDirs": "活跃目录",
+  "topExts": "文件类型",
+  "related": "相关文件",
+  "reasonRecent7": "7天内",
+  "reasonRecent30": "30天内",
+  "reasonNormal": "较早"
+}

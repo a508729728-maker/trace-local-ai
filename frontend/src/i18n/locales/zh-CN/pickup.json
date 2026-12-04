@@ -1,0 +1,20 @@
+{
+  "title": "拾趣工具",
+  "defaultGroup": "拾趣",
+  "collapse": "收起",
+  "tip": "点击插件即弹出独立窗口，主程序可继续操作；开启常驻后台则关窗驻留托盘。",
+  "emptyPlugins": "暂无拾趣插件",
+  "running": "运行中",
+  "bringToFront": "唤起",
+  "launch": "启动",
+  "resident": "常驻",
+  "residentOnTooltip": "已开启常驻后台（关窗驻留托盘）",
+  "residentOffTooltip": "常驻后台：关窗后驻留托盘",
+  "loadListFailed": "加载插件列表失败",
+  "promptedWindow": "已唤起「{name}」窗口",
+  "started": "已启动「{name}」",
+  "actionFailed": "操作失败：{error}",
+  "residentEnabled": "「{name}」已开启常驻后台",
+  "residentDisabled": "「{name}」已关闭常驻后台",
+  "settingsFailed": "设置失败：{error}"
+}

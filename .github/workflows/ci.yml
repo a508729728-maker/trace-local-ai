@@ -1,0 +1,36 @@
+# §6.3 CI 门禁（整改落地执行方案_v1.0.md）
+# 编译门禁 + 静态扫描 + 关键业务单测强制门禁
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  go-ci:
+    # 项目为 Windows 桌面应用（Wails），测试环境与生产保持一致，
+    # 避免 Windows 特有的文件锁/路径行为在 CI 中漏检
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      # 编译门禁（硬性）
+      - name: Build
+        run: go build ./...
+
+      # 静态扫描（非阻断：存量告警 3 处待专项清理——
+      # search_service.go:252/304 cancel 泄漏、lancedb_ffi.go:172 unsafe.Pointer，
+      # 详见知识库《§6.3 CI 门禁落地》）
+      - name: Vet
+        run: go vet ./...
+        continue-on-error: true
+
+      # 关键业务单测强制门禁（含 §6.2 新增：RCE 门禁 / RRF 排序 / 三处一致）
+      - name: Test
+        run: go test ./... -count=1

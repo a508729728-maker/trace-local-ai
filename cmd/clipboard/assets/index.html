@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>剪贴板</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <main class="host-main">
+      <!-- 剪贴板历史（拾趣拆分：独立剪贴板插件） -->
+      <section id="page-clipboard" class="page">
+        <div class="toolbar">
+          <input type="text" id="clipSearch" class="input" placeholder="搜索历史 / 图片文字…（Ctrl+F）" />
+          <div class="clip-tabs" id="clipTabs">
+            <button class="tab active" data-filter="all">全部</button>
+            <button class="tab" data-filter="text">文本</button>
+            <button class="tab" data-filter="image">图片</button>
+          </div>
+          <button class="btn" id="clipPause">暂停记录</button>
+          <button class="btn" id="clipSettings" title="设置">⚙</button>
+          <button class="btn btn-danger-ghost" id="clipClear">清空</button>
+        </div>
+        <div class="item-list" id="clipList"></div>
+        <div class="empty-tip hidden" id="clipEmpty">暂无剪贴板历史，复制内容后会自动记录</div>
+      </section>
+    </main>
+
+    <footer class="host-footer">
+      <span id="footerStats"></span>
+      <span id="footerStatus"></span>
+    </footer>
+  </div>
+
+  <!-- 悬浮预览（鼠标悬浮图片条目时展示大图） -->
+  <div class="hover-preview hidden" id="hoverPreview"><img id="hoverPreviewImg" alt="" /></div>
+
+  <!-- 图片预览弹窗 -->
+  <div class="modal-overlay hidden" id="imageModal">
+    <div class="modal-card">
+      <img id="modalImage" alt="预览" />
+      <div class="toolbar">
+        <button class="btn" id="modalCopy">复制到剪贴板</button>
+        <button class="btn" id="modalClose">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 确认弹窗 -->
+  <div class="modal-overlay hidden" id="confirmModal">
+    <div class="modal-card confirm-card">
+      <p id="confirmText"></p>
+      <div class="toolbar">
+        <button class="btn btn-danger" id="confirmOk">确定</button>
+        <button class="btn" id="confirmCancel">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 设置弹窗 -->
+  <div class="modal-overlay hidden" id="settingsModal">
+    <div class="modal-card settings-card">
+      <h3 class="settings-title">剪贴板设置</h3>
+      <label class="field"><span>记录保留条数</span>
+        <select id="setMaxKeep" class="kb-select">
+          <option value="50">50 条（推荐）</option>
+          <option value="200">200 条</option>
+          <option value="500">500 条</option>
+        </select>
+      </label>
+      <p class="settings-hint">保留条数越多，历史数据占用的内存与磁盘越大（图片条目尤其明显）。剪贴板插件常驻后台，建议保持 50 条。</p>
+      <label class="field"><span>自动清理 N 天前的记录（0 = 关闭）</span><input type="number" id="setCleanDays" min="0" max="365" /></label>
+      <label class="field field-check"><input type="checkbox" id="setOCR" /><span>图片 OCR 文字识别（识别结果可被搜索）</span></label>
+      <div class="toolbar settings-actions">
+        <button class="btn btn-primary" id="setSave">保存</button>
+        <button class="btn" id="setCancel">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 推荐到知识库：选择目标知识库 -->
+  <div class="modal-overlay hidden" id="kbModal">
+    <div class="modal-card settings-card">
+      <h3 class="settings-title">推荐到知识库</h3>
+      <label class="field"><span>选择目标知识库</span><select id="kbSelect" class="kb-select"></select></label>
+      <div class="toolbar settings-actions">
+        <button class="btn btn-primary" id="kbOk">推荐</button>
+        <button class="btn" id="kbCancel">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
